@@ -31,7 +31,7 @@ public class QuietHttpResponseCallback implements HttpResponseCallback {
 		if (entity != null) {
 			try {
 				if (accepted && request.isSaveResponse()) {
-					request.setResponse(EntityUtils.toString(entity, StandardCharsets.UTF_8));
+					request.setResponse(EntityUtils.toString(entity, StandardCharsets.UTF_8, Integer.MAX_VALUE));
 				}
 			} catch (final ParseException pe) {
 				throw new IOException("Unable to parse the response", pe);
